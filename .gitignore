@@ -1,0 +1,37 @@
+# ============================================================
+# GAME BINARIES AND CLIENT DATA MUST NEVER BE COMMITTED.
+# This project patches the user's own copy. It distributes none.
+# ============================================================
+*.exe
+*.dll
+*.mpq
+*.MPQ
+*.dbc
+*.DBC
+*.wdb
+Wow*
+Data/
+Cache/
+
+# server source, never vendored here
+*.cpp
+*.h
+*.hpp
+!tools/**/*.js
+
+# large dumps and local scratch
+*.sql
+!patches/*.sql
+*.log
+*.bak
+*.backup
+*.q50-backup-*
+*.reloc-*
+*.swap-*
+*.clearswap-*
+final_state.txt
+build.log
+
+node_modules/
+.DS_Store
+Thumbs.db

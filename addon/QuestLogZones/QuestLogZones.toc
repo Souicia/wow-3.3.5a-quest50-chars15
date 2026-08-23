@@ -1,0 +1,10 @@
+## Interface: 30300
+## Title: QuestLogZones
+## Notes: Prefixes quest log entries with their real zone name, since headers are merged server-side to fit the client's 50-row display array.
+## Author: Souicia
+
+QuestSortData.lua
+QuestZoneNames.lua
+QuestSortCategories.lua
+QuestZoneAbbrev.lua
+QuestLogZones.lua

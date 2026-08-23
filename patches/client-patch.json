@@ -1,0 +1,178 @@
+{
+  "_comment": "Client byte patches for 3.3.5a build 12340. Generated from patch_wow.js.",
+  "stockSize": 7704216,
+  "stockMd5": "45892BDEDD0AD70AED4CCD22D9FB5984",
+  "caveOffset": 7704576,
+  "caveSize": 512,
+  "caveB64": "g/kYdiCD+TF3K1GD6RlryRSBwbANAACLfcyLfwgD+VnpRJp+/4tNzIu5CBAAAAP46TSafv8z/+ktmn7/aMgAAAC5UNDfAOnRmX7/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "runs": [
+    {
+      "i": 1,
+      "off": 278,
+      "group": "quests",
+      "orig": "Bg==",
+      "patch": "Bw=="
+    },
+    {
+      "i": 2,
+      "off": 353,
+      "group": "quests",
+      "orig": "0J8AAAQAAJYm",
+      "patch": "4N8AAAQAAO5N"
+    },
+    {
+      "i": 3,
+      "off": 760,
+      "group": "quests",
+      "orig": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+      "patch": "LmNhdmUAAAAYAQAAANCfAAACAAAAkHUAAAAAAAAAAAAAAAAAIAAA4A=="
+    },
+    {
+      "i": 4,
+      "off": 7978,
+      "group": "quests",
+      "orig": "6CHsAQBqAA==",
+      "patch": "kJCQkJBq/w=="
+    },
+    {
+      "i": 5,
+      "off": 409679,
+      "group": "chars",
+      "orig": "Cg==",
+      "patch": "Dw=="
+    },
+    {
+      "i": 6,
+      "off": 864834,
+      "group": "quests",
+      "orig": "Lg==",
+      "patch": "Mw=="
+    },
+    {
+      "i": 7,
+      "off": 866945,
+      "group": "quests",
+      "orig": "uA==",
+      "patch": "zA=="
+    },
+    {
+      "i": 8,
+      "off": 870497,
+      "group": "quests",
+      "orig": "Lg==",
+      "patch": "Mw=="
+    },
+    {
+      "i": 9,
+      "off": 870990,
+      "group": "quests",
+      "orig": "Lg==",
+      "patch": "Mw=="
+    },
+    {
+      "i": 10,
+      "off": 872418,
+      "group": "quests",
+      "orig": "Lg==",
+      "patch": "Mw=="
+    },
+    {
+      "i": 11,
+      "off": 872523,
+      "group": "quests",
+      "orig": "Lg==",
+      "patch": "Mw=="
+    },
+    {
+      "i": 12,
+      "off": 1990164,
+      "group": "quests",
+      "orig": "amSNjVj///8=",
+      "patch": "6SNmgQCQkJA="
+    },
+    {
+      "i": 13,
+      "off": 1990229,
+      "group": "quests",
+      "orig": "g/kZdw0=",
+      "patch": "6aZlgQA="
+    },
+    {
+      "i": 14,
+      "off": 1990335,
+      "group": "quests",
+      "orig": "tIVY////",
+      "patch": "NIVQ0N8A"
+    },
+    {
+      "i": 15,
+      "off": 1990466,
+      "group": "quests",
+      "orig": "dQ==",
+      "patch": "6w=="
+    },
+    {
+      "i": 16,
+      "off": 1990539,
+      "group": "quests",
+      "orig": "HAI=",
+      "patch": "EAQ="
+    },
+    {
+      "i": 17,
+      "off": 1990913,
+      "group": "quests",
+      "orig": "hLVY////",
+      "patch": "BLVQ0N8A"
+    },
+    {
+      "i": 18,
+      "off": 1990937,
+      "group": "quests",
+      "orig": "GQ==",
+      "patch": "Mg=="
+    },
+    {
+      "i": 19,
+      "off": 2048447,
+      "group": "quests",
+      "orig": "dA==",
+      "patch": "6w=="
+    },
+    {
+      "i": 20,
+      "off": 4282917,
+      "group": "quests",
+      "orig": "dQ==",
+      "patch": "6w=="
+    },
+    {
+      "i": 21,
+      "off": 4282943,
+      "group": "quests",
+      "orig": "AQ==",
+      "patch": "Aw=="
+    },
+    {
+      "i": 22,
+      "off": 4283029,
+      "group": "quests",
+      "orig": "AQ==",
+      "patch": "Aw=="
+    },
+    {
+      "i": 23,
+      "off": 4283206,
+      "group": "quests",
+      "orig": "fw==",
+      "patch": "6w=="
+    },
+    {
+      "i": 24,
+      "off": 4283231,
+      "group": "quests",
+      "orig": "g8ADXovlXQ==",
+      "patch": "uAMAAADr7Q=="
+    }
+  ]
+}

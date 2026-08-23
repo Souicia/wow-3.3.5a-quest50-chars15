@@ -1,0 +1,225 @@
+From: quest-log-50 project
+Subject: [PATCH] 50-slot quest log, server side
+
+Requires the matching patched client. A 50-slot client against a stock
+server reads fields 876-1000, which a stock server uses for skill data.
+
+Generated from a verified working tree. Apply with:
+    git apply --check quest-log-50.patch   # verify only
+    git apply quest-log-50.patch
+Revert with:
+    git apply -R quest-log-50.patch
+
+---
+
+diff --git a/src/server/game/Entities/Player/Player.h b/src/server/game/Entities/Player/Player.h
+index 8e30a419c..a6f3549ff 100644
+--- a/src/server/game/Entities/Player/Player.h
++++ b/src/server/game/Entities/Player/Player.h
+@@ -65,13 +65,13 @@ class PlayerSocial;
+ class SpellCastTargets;
+ class UpdateMask;
+ 
+ typedef std::deque<Mail*> PlayerMails;
+ typedef void(*bgZoneRef)(Battleground*, WorldPackets::WorldState::InitWorldStates&);
+ 
+-#define PLAYER_MAX_SKILLS           127
++#define PLAYER_MAX_SKILLS 70
+ #define PLAYER_MAX_DAILY_QUESTS     25
+ #define PLAYER_EXPLORED_ZONES_SIZE  128
+ 
+ // corpse reclaim times
+ #define DEATH_EXPIRE_STEP (5*MINUTE)
+ #define MAX_DEATH_COUNT 3
+@@ -1499,43 +1499,44 @@ public:
+     void ResetDailyQuestStatus();
+     void ResetWeeklyQuestStatus();
+     void ResetMonthlyQuestStatus();
+     void ResetSeasonalQuestStatus(uint16 event_id);
+ 
+     [[nodiscard]] uint16 FindQuestSlot(uint32 quest_id) const;
+-    [[nodiscard]] uint32 GetQuestSlotQuestId(uint16 slot) const { return GetUInt32Value(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_ID_OFFSET); }
+-    [[nodiscard]] uint32 GetQuestSlotState(uint16 slot)   const { return GetUInt32Value(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_STATE_OFFSET); }
+-    [[nodiscard]] uint16 GetQuestSlotCounter(uint16 slot, uint8 counter) const { return (uint16)(GetUInt64Value(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_COUNTS_OFFSET) >> (counter * 16)); }
+-    [[nodiscard]] uint32 GetQuestSlotTime(uint16 slot)    const { return GetUInt32Value(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_TIME_OFFSET); }
++	[[nodiscard]] uint32 GetQuestFieldBase(uint16 slot) const { return slot < 25 ? static_cast<uint32>(PLAYER_QUEST_LOG_1_1) + slot * MAX_QUEST_OFFSET : static_cast<uint32>(876) + (slot - 25) * MAX_QUEST_OFFSET; }
++    [[nodiscard]] uint32 GetQuestSlotQuestId(uint16 slot) const { return GetUInt32Value(GetQuestFieldBase(slot) + QUEST_ID_OFFSET); }
++    [[nodiscard]] uint32 GetQuestSlotState(uint16 slot) const { return GetUInt32Value(GetQuestFieldBase(slot) + QUEST_STATE_OFFSET); }
++    [[nodiscard]] uint16 GetQuestSlotCounter(uint16 slot, uint8 counter) const { return (uint16)(GetUInt64Value(GetQuestFieldBase(slot) + QUEST_COUNTS_OFFSET) >> (counter * 16)); }
++    [[nodiscard]] uint32 GetQuestSlotTime(uint16 slot)    const { return GetUInt32Value(GetQuestFieldBase(slot) + QUEST_TIME_OFFSET); }
+     void SetQuestSlot(uint16 slot, uint32 quest_id, uint32 timer = 0)
+     {
+-        SetUInt32Value(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_ID_OFFSET, quest_id);
+-        SetUInt32Value(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_STATE_OFFSET, 0);
+-        SetUInt32Value(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_COUNTS_OFFSET, 0);
+-        SetUInt32Value(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_COUNTS_OFFSET + 1, 0);
+-        SetUInt32Value(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_TIME_OFFSET, timer);
++        SetUInt32Value(GetQuestFieldBase(slot) + QUEST_ID_OFFSET, quest_id);
++        SetUInt32Value(GetQuestFieldBase(slot) + QUEST_STATE_OFFSET, 0);
++        SetUInt32Value(GetQuestFieldBase(slot)+ QUEST_COUNTS_OFFSET, 0);
++        SetUInt32Value(GetQuestFieldBase(slot) + QUEST_COUNTS_OFFSET + 1, 0);
++        SetUInt32Value(GetQuestFieldBase(slot) + QUEST_TIME_OFFSET, timer);
+     }
+     void SetQuestSlotCounter(uint16 slot, uint8 counter, uint16 count)
+     {
+-        uint64 val = GetUInt64Value(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_COUNTS_OFFSET);
++        uint64 val = GetUInt64Value(GetQuestFieldBase(slot) + QUEST_COUNTS_OFFSET);
+         val &= ~((uint64)0xFFFF << (counter * 16));
+         val |= ((uint64)count << (counter * 16));
+-        SetUInt64Value(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_COUNTS_OFFSET, val);
++        SetUInt64Value(GetQuestFieldBase(slot) + QUEST_COUNTS_OFFSET, val);
+     }
+-    void SetQuestSlotState(uint16 slot, uint32 state) { SetFlag(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_STATE_OFFSET, state); }
+-    void RemoveQuestSlotState(uint16 slot, uint32 state) { RemoveFlag(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_STATE_OFFSET, state); }
+-    void SetQuestSlotTimer(uint16 slot, uint32 timer) { SetUInt32Value(PLAYER_QUEST_LOG_1_1 + slot * MAX_QUEST_OFFSET + QUEST_TIME_OFFSET, timer); }
++    void SetQuestSlotState(uint16 slot, uint32 state) { SetFlag(GetQuestFieldBase(slot) + QUEST_STATE_OFFSET, state); }
++    void RemoveQuestSlotState(uint16 slot, uint32 state) { RemoveFlag(GetQuestFieldBase(slot) + QUEST_STATE_OFFSET, state); }
++    void SetQuestSlotTimer(uint16 slot, uint32 timer) { SetUInt32Value(GetQuestFieldBase(slot) + QUEST_TIME_OFFSET, timer); }
+     void SwapQuestSlot(uint16 slot1, uint16 slot2)
+     {
+         for (int i = 0; i < MAX_QUEST_OFFSET; ++i)
+         {
+-            uint32 temp1 = GetUInt32Value(PLAYER_QUEST_LOG_1_1 + MAX_QUEST_OFFSET * slot1 + i);
+-            uint32 temp2 = GetUInt32Value(PLAYER_QUEST_LOG_1_1 + MAX_QUEST_OFFSET * slot2 + i);
++		uint32 temp1 = GetUInt32Value(GetQuestFieldBase(slot1) + i);
++		uint32 temp2 = GetUInt32Value(GetQuestFieldBase(slot2) + i);
+ 
+-            SetUInt32Value(PLAYER_QUEST_LOG_1_1 + MAX_QUEST_OFFSET * slot1 + i, temp2);
+-            SetUInt32Value(PLAYER_QUEST_LOG_1_1 + MAX_QUEST_OFFSET * slot2 + i, temp1);
++		SetUInt32Value(GetQuestFieldBase(slot1) + i, temp2);
++		SetUInt32Value(GetQuestFieldBase(slot2) + i, temp1);
+         }
+     }
+     uint16 GetReqKillOrCastCurrentCount(uint32 quest_id, int32 entry);
+     void AreaExploredOrEventHappens(uint32 questId);
+     void GroupEventHappens(uint32 questId, WorldObject const* pEventObject);
+     void ItemAddedQuestCheck(uint32 entry, uint32 count);
+diff --git a/src/server/game/Entities/Player/PlayerQuest.cpp b/src/server/game/Entities/Player/PlayerQuest.cpp
+index 57735685e..a9e636ef7 100644
+--- a/src/server/game/Entities/Player/PlayerQuest.cpp
++++ b/src/server/game/Entities/Player/PlayerQuest.cpp
+@@ -570,12 +570,26 @@ void Player::AddQuest(Quest const* quest, Object* questGiver)
+         pvpInfo.IsHostile = true;
+         UpdatePvPState();
+     }
+ 
+     SetQuestSlot(log_slot, quest_id, qtime);
+ 
++    // Custom (AddQuest high-slot swap): quest slots at or above 25 live in
++    // update fields appended past the original PLAYER_END. The client has no
++    // mirror handler for those, so it never notices the quest arrived, and
++    // merely re-marking a watched field dirty does not help — the client only
++    // reacts to a watched field whose VALUE changes. Swapping the new quest
++    // into slot 0 gives it exactly that, and the cache rebuild that follows
++    // reads every slot, picking up the displaced quest in slot 25.
++    if (log_slot >= 25)
++    {
++        SwapQuestSlot(log_slot, 0);
++        LOG_DEBUG("server", "SWAP: quest {} moved from slot {} to slot 0", quest_id, log_slot);
++        log_slot = 0;
++    }
++
+     m_QuestStatusSave[quest_id] = true;
+ 
+     StartTimedAchievement(ACHIEVEMENT_TIMED_TYPE_QUEST, quest_id);
+ 
+     SendQuestUpdate(quest_id);
+ 
+@@ -738,13 +752,20 @@ void Player::RewardQuest(Quest const* quest, uint32 reward, Object* questGiver,
+     }
+ 
+     RewardReputation(quest);
+ 
+     uint16 log_slot = FindQuestSlot(quest_id);
+     if (log_slot < MAX_QUEST_LOG_SIZE)
++    {
++        if (log_slot >= 25)
++        {
++            SwapQuestSlot(log_slot, 0);
++            log_slot = 0;
++        }
+         SetQuestSlot(log_slot, 0);
++    }
+ 
+     bool const rewarded = IsQuestRewarded(quest_id) && !quest->IsDFQuest() && !(quest->IsDaily() || quest->IsWeekly() || quest->IsMonthly());
+ 
+     // Repeatable quests (not time-based reset ones) should not give XP on subsequent completions
+     uint32 XP = rewarded ? 0 : CalculateQuestRewardXP(quest);
+ 
+diff --git a/src/server/game/Handlers/QueryHandler.cpp b/src/server/game/Handlers/QueryHandler.cpp
+index 478dbe5ab..56b1c47bc 100644
+--- a/src/server/game/Handlers/QueryHandler.cpp
++++ b/src/server/game/Handlers/QueryHandler.cpp
+@@ -418,12 +418,27 @@ void WorldSession::HandleQuestPOIQuery(WorldPacket& recvData)
+         recvData.rfinish();
+         return;
+     }
+ 
+     // Read quest ids and add the in a unordered_set so we don't send POIs for the same quest multiple times
+     std::unordered_set<uint32> questIds;
++    // Custom (POI query count clamp): the patched client can declare a quest
++    // count that does not match the number of IDs it actually wrote. Reading
++    // past the end throws ByteBufferPositionException, the packet is skipped,
++    // and no POI response is sent -- no quest markers on the map. Clamp to what
++    // is physically in the buffer and answer with whatever did arrive.
++    std::size_t remaining = recvData.size() > recvData.rpos()
++                          ? recvData.size() - recvData.rpos()
++                          : 0;
++    uint32 available = static_cast<uint32>(remaining / sizeof(uint32));
++    if (count > available)
++    {
++        LOG_DEBUG("server", "POI query: client declared {} quests but sent {} - clamping", count, available);
++        count = available;
++    }
++
+     for (uint32 i = 0; i < count; ++i)
+         questIds.insert(recvData.read<uint32>()); // quest id
+ 
+     WorldPacket data(SMSG_QUEST_POI_QUERY_RESPONSE, 4 + (4 + 4)*questIds.size());
+     data << uint32(questIds.size()); // count
+ 
+diff --git a/src/server/game/Handlers/QuestHandler.cpp b/src/server/game/Handlers/QuestHandler.cpp
+index 9edaf4249..fe387be2e 100644
+--- a/src/server/game/Handlers/QuestHandler.cpp
++++ b/src/server/game/Handlers/QuestHandler.cpp
+@@ -447,13 +447,20 @@ void WorldSession::HandleQuestLogRemoveQuest(WorldPackets::Quest::QuestLogRemove
+ 
+                 // add to Quest Tracker
+                 CharacterDatabase.Execute(stmt);
+             }
+         }
+ 
+-        _player->SetQuestSlot(packet.Slot, 0);
++        uint16 clearSlot = packet.Slot;
++        if (clearSlot >= 25)
++        {
++            _player->SwapQuestSlot(clearSlot, 0);
++            LOG_DEBUG("server", "CLEARSWAP: slot {} swapped to 0 before abandon", clearSlot);
++            clearSlot = 0;
++        }
++        _player->SetQuestSlot(clearSlot, 0);
+ 
+         _player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_QUEST_ABANDONED, 1);
+     }
+ }
+ 
+ void WorldSession::HandleQuestConfirmAccept(WorldPackets::Quest::QuestConfirmAcceptClient& packet)
+diff --git a/src/server/game/Quests/QuestDef.h b/src/server/game/Quests/QuestDef.h
+index f074592c0..b003191a8 100644
+--- a/src/server/game/Quests/QuestDef.h
++++ b/src/server/game/Quests/QuestDef.h
+@@ -27,13 +27,13 @@
+ #include <vector>
+ 
+ class Player;
+ 
+ class ObjectMgr;
+ 
+-#define MAX_QUEST_LOG_SIZE 25
++#define MAX_QUEST_LOG_SIZE 50
+ 
+ #define QUEST_OBJECTIVES_COUNT 4
+ #define QUEST_ITEM_OBJECTIVES_COUNT 6
+ #define QUEST_SOURCE_ITEM_IDS_COUNT 4
+ #define QUEST_REWARD_CHOICES_COUNT 6
+ #define QUEST_REWARDS_COUNT 4
