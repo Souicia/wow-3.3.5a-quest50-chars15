@@ -1,5 +1,7 @@
 # 50-slot quest log and 15 characters per realm for WoW 3.3.5a
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22064864.svg)](https://doi.org/10.5281/zenodo.22064864)
+
 Raises the World of Warcraft 3.3.5a (build 12340) quest log from **25 to 50
 slots**, and characters per realm from **10 to 15** with a scrollable character
 select screen.
