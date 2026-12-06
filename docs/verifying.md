@@ -5,14 +5,14 @@ established by measurement, and the measurements can be repeated.
 
 ## The client patch is reproducible from stock
 
-`patches/client-patch.json` lists all 24 byte-runs with their expected original
+`patches/client-patch.json` lists all 49 byte-runs with their expected original
 bytes. The installer verifies every one before writing and refuses on a single
 mismatch, so you can confirm the patch applies to a stock binary without
 trusting the output:
 
     node installer.js client <wow-dir> --dry-run
 
-It reports `N ready, N already patched, N mismatched`. All 24 ready against a
+It reports `N ready, N already patched, N mismatched`. All 49 ready against a
 clean build 12340 client.
 
 ## The server patches apply to a named base commit

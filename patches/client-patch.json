@@ -3,8 +3,8 @@
   "stockSize": 7704216,
   "stockMd5": "45892BDEDD0AD70AED4CCD22D9FB5984",
   "caveOffset": 7704576,
-  "caveSize": 512,
-  "caveB64": "g/kYdiCD+TF3K1GD6RlryRSBwbANAACLfcyLfwgD+VnpRJp+/4tNzIu5CBAAAAP46TSafv8z/+ktmn7/aMgAAAC5UNDfAOnRmX7/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "caveSize": 2048,
+  "caveB64": "g/kYdiCD+TF3K1GD6RlryRSBwbANAACLfcyLfwgD+VnpRJp+/4tNzIu5CBAAAAP46TSafv8z/+ktmn7/aMgAAAC5UNDfAOnRmX7/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAg/8YdxWLVfyLgggQAACNTL8KjTyI6TJEfv+D/zF3FotV/ItCCI1Mv4ONvIiwDQAA6RdEfv/pEER+/wAAAAAAAIP5GHcSi4AIEAAAjUyJCo0EiOnNjH7/g/kxdxOLQAiNTImDjYSIsA0AAOm1jH7/6bqMfv8AAAAAAAAAAAAAAACD+DEPh+M2fv+LCYP4GHcGjUSACusHjYSAWwIAAI0EgenDNn7/zMzMzMzMzMzMzMyD+DEPhzs9fv+LiQgQAACD+Bh3Bo1EgArrB42EgFsCAACNFIHpFj1+/8zMzMzMzMyD+TEPhw4/fv+LkAgQAACD+Rh3Bo1MiQrrB42MiVsCAACNPIrp8D5+/8zMzMzMzMyD/jEPh2pPfv+LTQyLkQgQAACD/hh3Bo1EtgrrB42EtlsCAACNBILpSU9+/8zMzMyD+DEPh8tRfv+LTRCLkQgQAACD+Bh3Bo1EgArrB42EgFsCAACNDILpqlF+/8zMzMyD+DEPh1tUfv+LTRCLkQgQAACD+Bh3Bo1EgArrB42EgFsCAACNBILpOlR+/8zMzMyD+DEPhwZxfv+LjggQAACD+Bh3Bo1EgArrB42EgFsCAACNBIHpinB+/8zMzMzMzMyD+DEPh3dxfv+LjggQAACD+Bh3Bo1EgArrB42EgFsCAACNBIHpJHF+/8zMzMzMzMyD+DEPh3p9fv+LiQgQAACD+Bh3Bo1EgArrB42EgFsCAACNNIHpJH1+/8zMzMzMzMyD+DEPhzuQfv+LiQgQAACD+Bh3Bo1EgArrB42EgFsCAACNNIHpaI9+/8zMzMzMzMyLiAgQAAAB0YP+GHYGgcFECQAAhcnpfz5+/8zMzMzMzIuICBAAAAHRg/4YdgaBwUQJAACFyenZrI3/zMzMzMzMi4gIEAAAAdGD/xh2BoHBRAkAAOktIpH/zMzMzMzMzMyD+BiLRfSLsAgQAACNND52BoHGRAkAAOk4qo3/zMzMzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
   "runs": [
     {
       "i": 1,
@@ -25,7 +25,7 @@
       "off": 760,
       "group": "quests",
       "orig": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-      "patch": "LmNhdmUAAAAYAQAAANCfAAACAAAAkHUAAAAAAAAAAAAAAAAAIAAA4A=="
+      "patch": "LmNhdmUAAAAACAAAANCfAAAIAAAAkHUAAAAAAAAAAAAAAAAAIAAA4A=="
     },
     {
       "i": 4,
@@ -85,90 +85,265 @@
     },
     {
       "i": 12,
+      "off": 1965178,
+      "group": "quests",
+      "orig": "g/gZdw0=",
+      "patch": "6SHJgQA="
+    },
+    {
+      "i": 13,
+      "off": 1966845,
+      "group": "quests",
+      "orig": "g/gZdxI=",
+      "patch": "6c7CgQA="
+    },
+    {
+      "i": 14,
+      "off": 1967363,
+      "group": "quests",
+      "orig": "g/kZdw8=",
+      "patch": "6fjAgQA="
+    },
+    {
+      "i": 15,
+      "off": 1967630,
+      "group": "quests",
+      "orig": "GQ==",
+      "patch": "MQ=="
+    },
+    {
+      "i": 16,
+      "off": 1967633,
+      "group": "quests",
+      "orig": "i4gIEAAAA8o=",
+      "patch": "6WrBgQCQkJA="
+    },
+    {
+      "i": 17,
+      "off": 1967661,
+      "group": "quests",
+      "orig": "HAIAAA==",
+      "patch": "IAQAAA=="
+    },
+    {
+      "i": 18,
+      "off": 1968467,
+      "group": "quests",
+      "orig": "g/8ZdxI=",
+      "patch": "6ci7gQA="
+    },
+    {
+      "i": 19,
+      "off": 1971596,
+      "group": "quests",
+      "orig": "g/4ZdxI=",
+      "patch": "6Z+wgQA="
+    },
+    {
+      "i": 20,
+      "off": 1972253,
+      "group": "quests",
+      "orig": "g/gZdxI=",
+      "patch": "6T6ugQA="
+    },
+    {
+      "i": 21,
+      "off": 1972957,
+      "group": "quests",
+      "orig": "g/gZdxI=",
+      "patch": "6a6rgQA="
+    },
+    {
+      "i": 22,
+      "off": 1979724,
+      "group": "quests",
+      "orig": "GQ==",
+      "patch": "Mg=="
+    },
+    {
+      "i": 23,
+      "off": 1980257,
+      "group": "quests",
+      "orig": "g/gZd2k=",
+      "patch": "6VqPgQA="
+    },
+    {
+      "i": 24,
+      "off": 1980459,
+      "group": "quests",
+      "orig": "g/gZd0A=",
+      "patch": "6cCOgQA="
+    },
+    {
+      "i": 25,
+      "off": 1983579,
+      "group": "quests",
+      "orig": "g/gZd0M=",
+      "patch": "6cCCgQA="
+    },
+    {
+      "i": 26,
+      "off": 1987122,
+      "group": "quests",
+      "orig": "g/kZdxc=",
+      "patch": "6SlzgQA="
+    },
+    {
+      "i": 27,
+      "off": 1988299,
+      "group": "quests",
+      "orig": "g/gZD4fAAAAA",
+      "patch": "6YBwgQCQkJCQ"
+    },
+    {
+      "i": 28,
       "off": 1990164,
       "group": "quests",
       "orig": "amSNjVj///8=",
       "patch": "6SNmgQCQkJA="
     },
     {
-      "i": 13,
+      "i": 29,
       "off": 1990229,
       "group": "quests",
       "orig": "g/kZdw0=",
       "patch": "6aZlgQA="
     },
     {
-      "i": 14,
+      "i": 30,
       "off": 1990335,
       "group": "quests",
       "orig": "tIVY////",
       "patch": "NIVQ0N8A"
     },
     {
-      "i": 15,
+      "i": 31,
       "off": 1990466,
       "group": "quests",
       "orig": "dQ==",
       "patch": "6w=="
     },
     {
-      "i": 16,
+      "i": 32,
       "off": 1990539,
       "group": "quests",
       "orig": "HAI=",
       "patch": "EAQ="
     },
     {
-      "i": 17,
+      "i": 33,
       "off": 1990913,
       "group": "quests",
       "orig": "hLVY////",
       "patch": "BLVQ0N8A"
     },
     {
-      "i": 18,
+      "i": 34,
       "off": 1990937,
       "group": "quests",
       "orig": "GQ==",
       "patch": "Mg=="
     },
     {
-      "i": 19,
+      "i": 35,
       "off": 2048447,
       "group": "quests",
       "orig": "dA==",
       "patch": "6w=="
     },
     {
-      "i": 20,
+      "i": 36,
+      "off": 2978338,
+      "group": "quests",
+      "orig": "GQ==",
+      "patch": "MQ=="
+    },
+    {
+      "i": 37,
+      "off": 2978345,
+      "group": "quests",
+      "orig": "i0X0i7AIEAAAA/c=",
+      "patch": "6bJVcgCQkJCQkJA="
+    },
+    {
+      "i": 38,
+      "off": 2978531,
+      "group": "quests",
+      "orig": "HAIAAA==",
+      "patch": "IAQAAA=="
+    },
+    {
+      "i": 39,
+      "off": 2978952,
+      "group": "quests",
+      "orig": "GQ==",
+      "patch": "MQ=="
+    },
+    {
+      "i": 40,
+      "off": 2978955,
+      "group": "quests",
+      "orig": "i4gIEAAAA8o=",
+      "patch": "6RBTcgCQkJA="
+    },
+    {
+      "i": 41,
+      "off": 2978977,
+      "group": "quests",
+      "orig": "HAIAAA==",
+      "patch": "IAQAAA=="
+    },
+    {
+      "i": 42,
+      "off": 3205622,
+      "group": "quests",
+      "orig": "GQ==",
+      "patch": "MQ=="
+    },
+    {
+      "i": 43,
+      "off": 3205625,
+      "group": "quests",
+      "orig": "i4gIEAAAA8o=",
+      "patch": "6cLdbgCQkJA="
+    },
+    {
+      "i": 44,
+      "off": 3205649,
+      "group": "quests",
+      "orig": "HAIAAA==",
+      "patch": "IAQAAA=="
+    },
+    {
+      "i": 45,
       "off": 4282917,
       "group": "quests",
       "orig": "dQ==",
       "patch": "6w=="
     },
     {
-      "i": 21,
+      "i": 46,
       "off": 4282943,
       "group": "quests",
       "orig": "AQ==",
       "patch": "Aw=="
     },
     {
-      "i": 22,
+      "i": 47,
       "off": 4283029,
       "group": "quests",
       "orig": "AQ==",
       "patch": "Aw=="
     },
     {
-      "i": 23,
+      "i": 48,
       "off": 4283206,
       "group": "quests",
       "orig": "fw==",
       "patch": "6w=="
     },
     {
-      "i": 24,
+      "i": 49,
       "off": 4283231,
       "group": "quests",
       "orig": "g8ADXovlXQ==",

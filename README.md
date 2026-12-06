@@ -112,7 +112,7 @@ installer.js              the one tool
 patches/
   quest-log-50.patch      server, 5 files, 7 hunks       GPL-2.0-or-later
   chars-15.patch          server, 1 file, 1 hunk         GPL-2.0-or-later
-  client-patch.json       24 byte-runs + a 512-byte code cave
+  client-patch.json       49 byte-runs + a 2 KB code cave
 addon/QuestLogZones/      per-quest zone labels
 tools/
   gen_questsort.js        quest_template.sql -> QuestSortData.lua
@@ -173,7 +173,7 @@ SELECT guid, COUNT(*) FROM character_skills GROUP BY guid ORDER BY 2 DESC LIMIT 
 ```
 
 **Every client offset came from one binary.** MD5
-`45892BDEDD0AD70AED4CCD22D9FB5984`. The patcher verifies all 24 sites against
+`45892BDEDD0AD70AED4CCD22D9FB5984`. The patcher verifies all 49 sites against
 expected bytes and refuses rather than guessing, so a different build fails
 safely. Portability to independently-sourced 12340 clients has not yet been
 confirmed; reports welcome.

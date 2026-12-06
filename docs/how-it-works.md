@@ -140,7 +140,8 @@ PE section and puts a thunk in it:
 |---|---|
 | Name | `.cave` |
 | Virtual address | `0xDFD000` |
-| VirtualSize | `0x118` |
+| VirtualSize | `0x800` (was `0x118` before v1.0.2) |
+| SizeOfRawData | `0x800` (was `0x200` before v1.0.2) |
 | Raw offset | `0x759000` |
 | Characteristics | `0xE0000020` |
 
@@ -226,9 +227,45 @@ At 50 slots: `20 x 50 + 40 = 1040` (`0x410`).
 The 200-byte scratch buffer at `0xDFD050` is written with quest IDs during this
 same loop, and its purpose is confirmed by where it is read: both the POI write
 and POI read sites (`CMSG_QUEST_POI_QUERY` handling) repoint into this same
-buffer, and the `.cave` section's declared size (`0x118` = 280 bytes) matches a
-40-byte header plus exactly 200 bytes of POI data. It is the fix for the POI
-packet corruption described next, not a display-only artifact.
+buffer, and the `.cave` section's original declared size (`0x118` = 280 bytes)
+matches a 40-byte header plus exactly 200 bytes of POI data. It is the fix for the
+POI packet corruption described next, not a display-only artifact.
+
+### The other readers of slot state (fixed in v1.0.2)
+
+The thunk above covers the path that reads a slot's quest **ID**. Up to v1.0.1,
+every other field of a slot (state, objective counts, timer) was still read with
+the stock formula, inlined at each site:
+
+```
+[player + 0x1008] + (slot * 5 + 10) * 4      guarded by  slot <= 0x19
+```
+
+The pointer at `player + 0x1008` (the "quest cache" above) is the descriptor
+array plus `0x250`, i.e. field 148 (set at `0x6D1D0B`). Two symptoms followed:
+
+- Slot 25 passed the guard (`0x19` is an off-by-one, stock never reaches 25) and
+  read fields 283-287, which are visible item data. The neck item's entry showed
+  up as a kill count, and the shoulder item's entry was read as a quest timer
+  that had long expired, so `GetQuestTimers` marked the quest failed. Confirmed
+  byte-exact: the bogus count equalled the neck item ID.
+- Slots 26-49 failed the guard, got a null pointer, and returned no objective
+  text, so those quests had no objectives in the log or tracker.
+
+v1.0.2 routes each of those sites through a small `.cave` thunk:
+`slot <= 24` keeps the stock formula, `25..49` uses `(slot * 5 + 603) * 4` from
+the same base (field 876 onward), anything else takes the site's own fail path.
+Sites: `GetQuestLogLeaderBoard`, `GetQuestLogTitle`, `GetQuestLogTimeLeft`,
+`IsCurrentQuestFailed`, `GetQuestIndexForTimer`, `GetQuestTimers`, the shared
+helper at `0x5E0870`, and five internal helpers (`0x5E0EA0`, `0x5E10B0`,
+`0x5E20A0`, `0x5E2370`, `0x5E2630`). Four loops that search the log for a quest ID
+(`0x5E11D0`, `0x6D7DE0`, `0x6D8030`, `0x70F550`) only walked 25 slots; they now walk
+50, adding `0x944` to the offset for slots 25 and up. `IsUnitOnQuest` gets its loop
+bound raised the same way.
+
+Left alone on purpose: the field-change watcher at `0x6DF370` and its registration
+loops. It is registered only for the stock slot ID fields, and high slots reach
+the client through the swap-into-slot-0 mechanism described in section 5.
 
 ### An approach that looks right and is not
 
