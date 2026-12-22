@@ -140,14 +140,16 @@ PE section and puts a thunk in it:
 |---|---|
 | Name | `.cave` |
 | Virtual address | `0xDFD000` |
-| VirtualSize | `0x800` (was `0x118` before v1.0.2) |
+| VirtualSize | `0x2000` (`0x800` in v1.0.2, `0x118` before) |
 | SizeOfRawData | `0x800` (was `0x200` before v1.0.2) |
 | Raw offset | `0x759000` |
 | Characteristics | `0xE0000020` |
 
 Stock `Wow.exe` is 7,704,216 bytes. `0x759000` is the next `0x200` file-alignment
 boundary; the 360-byte gap is PE padding. The section table gains an entry,
-section count goes 6 to 7, and `SizeOfImage` grows to match.
+section count goes 6 to 7, and `SizeOfImage` grows to match. From v1.1.0 the
+VirtualSize is larger than the raw data: the loader zero-fills `0xDFD800`-`0xDFEFFF`,
+which holds the 50-record quest map table (section 4, "Quest map markers").
 
 The thunk, confirmed against the actual disassembly at `.cave` (`FUN_00dfd000`,
 raw file offset `0x759000`):
@@ -260,12 +262,56 @@ Sites: `GetQuestLogLeaderBoard`, `GetQuestLogTitle`, `GetQuestLogTimeLeft`,
 helper at `0x5E0870`, and five internal helpers (`0x5E0EA0`, `0x5E10B0`,
 `0x5E20A0`, `0x5E2370`, `0x5E2630`). Four loops that search the log for a quest ID
 (`0x5E11D0`, `0x6D7DE0`, `0x6D8030`, `0x70F550`) only walked 25 slots; they now walk
-50, adding `0x944` to the offset for slots 25 and up. `IsUnitOnQuest` gets its loop
+50, adding `0x944` to the offset for slots 25 and up. Their end bound was set to
+`0x420`, which allows a 51st pass. Three of the loops reject slot 50 and skip it;
+the one at `0x70F550` turns it into a null pointer and crashed at `0x70F605`.
+v1.1.0 sets that bound to `0x410` (`0x28 + 50 x 0x14`). `IsUnitOnQuest` gets its loop
 bound raised the same way.
 
 Left alone on purpose: the field-change watcher at `0x6DF370` and its registration
 loops. It is registered only for the stock slot ID fields, and high slots reach
 the client through the swap-into-slot-0 mechanism described in section 5.
+
+### Quest map markers past slot 25 (v1.1.0)
+
+Up to v1.0.2, quests in some slots never showed a marker on the world map. The
+client keeps map POI and objective records in a fixed table of **25** records of
+`0x30` bytes at `0xC23B00` (end `0xC23FB0`; the 260-byte buffer at `0xC23FB0` is a
+separate `sprintf` target). Every loop over it stops at `0x4B0`, so only 25 quests
+could ever hold marker data.
+
+v1.1.0 moves the table to 50 records at `0xDFE000`, in the zero-filled part of
+`.cave`, and rewrites everything that assumed 25:
+
+- 97 instructions that reference the table directly, including compiler-folded
+  field addresses (`0xC23B04`..`0xC23B2C`). A search of the whole binary finds no
+  other references, and no data pointers into it.
+- 11 record loops: `0x4B0` -> `0x960`.
+- 4 record index checks (`0x5DFAC1`, `0x5E3AD3`, `0x5E384F`, `0x5E7412`) and 4
+  counted loops (`0x5E6F45`, `0x5E70DE`, static init `0x9CB280`, shutdown
+  `0x9D64D2`, whose end pointer becomes `0xDFE964`): 25 -> 50.
+- `QuestMapUpdateAllQuests`' worker at `0x5E2EB0` kept per-record data in four
+  25-entry stack arrays (`EBP-0x27C`, `-0x218`, `-0x1B4` with 8-byte entries,
+  `-0xEC`). They move to static 50-entry buffers at `0xDFE980`, `0xDFEA50`,
+  `0xDFEB20` and `0xDFECB0`. Each `[EBP+idx*s-disp32]` operand becomes
+  `[idx*s+abs32]` (ModRM mod `10` -> `00`, SIB base stays `101`), which is the
+  same length, so no code moves. One `memset` size was a 2-byte `PUSH 0x64`; it
+  goes through a 15-byte stub at `0xDFD700`.
+
+Everything that hands out or takes a record index was traced: the POI response
+handler (`0x6CBCC0`, opcode `0x1E4`) and the Lua functions `QuestPOIUpdateIcons`,
+`QuestPOIGetIconInfo`, `QuestPOIGetQuestIDByIndex`,
+`QuestPOIGetQuestIDByVisibleIndex` and `GetQuestWorldMapAreaID` all reach patched
+code. The only outside user (`0x590560`) keeps four record pointers and compares
+quest IDs, so it is unaffected by the move.
+
+### Large Address Aware (v1.1.0)
+
+The output exe sets `IMAGE_FILE_LARGE_ADDRESS_AWARE` (file offset `0x126`,
+`0x03` -> `0x23`), raising the client's address space from 2 GB to 4 GB on 64-bit
+Windows. Without it the client ran out of address space and crashed after
+browsing many spells. It was tested and ruled out as the cause of the locked
+helmet described in section 7.
 
 ### An approach that looks right and is not
 
@@ -366,7 +412,8 @@ looks promising until measured.
 | `QuestSortID = 0` to suppress headers | Produces an **unnamed** header, not no header. Count stayed at 8 and the client rendered "Missing header! (quest designers)". |
 | Patching the `IMUL` stride | Breaks minimap quest markers. |
 | Relocating the row array wholesale | 156 references, 103 compiler-folded. Technically the only route to 50 quests *with* headers. Header suppression made it unnecessary. |
-| Raising `DAT_00ac3d04[4]` to match the stride | Left at 1326 deliberately even though the stride moved to 1331/1451. An earlier build raised it and crashed. No evidence it gates high fields; the mismatch appears harmless in practice, and reintroducing that change buys nothing. |
+| Raising `DAT_00ac3d04[4]` to match the stride | An earlier build raised it and crashed. |
+| Keeping the player field count at 1331 | Up to v1.0.2 the client's player field count (and the field-callback table stride) was `0x533`, left over from the appending attempt. It was not harmless: the active player's descriptor is stored inline at `object+0x1958`, and stock `0x14B8` bytes end exactly where another array starts (`object+0x2E10`). At `0x14CC` it ran 20 bytes into that array, and head-slot items locked (greyed, unclickable) after swaps. v1.1.0 restores `0x52E` at all six sites, which fixed it in game. Nothing uses fields 1326-1330: relocated slots end at field 1000 and the server sends 1326. |
 
 `0xC23AD8` and `0xC23ADC` hold live selection state, not padding.
 
@@ -424,7 +471,8 @@ the zone identity of 160 quests until it was traced back to this cause.
 ## 9. Known limits
 
 **50 is a hard ceiling, enforced in three places.** The server constant, the
-cave's `CMP ECX, 0x31` bail, and the display array's 50 entries. Raising the
+cave's `CMP ECX, 0x31` bail, and the display array's 50 entries. Since v1.1.0 the
+quest map table at `0xDFE000` also holds exactly 50 records. Raising the
 server constant alone gets you quests the client discards. Raising the cave bound
 too gets you a 51st row written into the counter at `0xC23AD0`, because the
 quest-emit path in `FUN_005e6a1c` has no bounds check. **Do not raise it.**

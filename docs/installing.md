@@ -31,6 +31,22 @@ reusing object files have caused more lost time on this project than any bug.
 
 **Addon.** Copies `QuestLogZones` into `Interface\AddOns`.
 
+## Upgrading
+
+Only the client changes between v1.0.x and v1.1.0. The server patches and the
+addon are identical, so a server already patched and rebuilt for v1.0.x needs
+nothing.
+
+Run the client step again. It always reads your stock `Wow.exe`, never a
+previously patched one:
+
+    node installer.js client <wow-dir>
+
+It should report `186 site(s): 186 ready`. If an output file from an earlier
+version already exists, it is renamed to a timestamped `.bak` and the new one is
+written in its place. Launch the new file. What changed in each version is in
+[CHANGELOG.md](../CHANGELOG.md).
+
 ## Why the addon is not optional
 
 The client patch works by suppressing quest log header rows, which is what frees

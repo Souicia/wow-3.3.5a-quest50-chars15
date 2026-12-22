@@ -313,7 +313,8 @@ function doClient(wowDir, feat, apply) {
     info('Verification below decides whether it is patchable anyway.');
   } else ok('stock Wow.exe verified by hash');
 
-  const want = cp.runs.filter(r => (r.group === 'chars' ? feat.chars : feat.quests));
+  // 'common' runs (PE checksum, startup and interface signature checks) are needed by either feature
+  const want = cp.runs.filter(r => (r.group === 'chars' ? feat.chars : r.group === 'common' ? (feat.chars || feat.quests) : feat.quests));
   let ready = 0, already = 0, mismatch = 0;
 
   for (const r of want) {
